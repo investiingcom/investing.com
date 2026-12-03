@@ -11,25 +11,20 @@
     <style>
         :root {
             --inv-orange: #f39c12;
-            --inv-orange-light: #ffb347;
             --inv-blue: #0b1e33;
             --inv-blue-light: #163152;
-            --gold: linear-gradient(135deg, #f39c12 0%, #ffcc00 50%, #f39c12 100%);
+            --gold: linear-gradient(135deg, #f39c12 0%, #ffcc00 100%);
             --glass: rgba(255, 255, 255, 0.06);
             --border: rgba(255, 255, 255, 0.08);
             --text-primary: #f0f4f8;
             --text-secondary: #8b9bb4;
-            --text-muted: #5a6a80;
             --error: #ff4757;
             --success: #2ed573;
-            --radius-sm: 10px;
-            --radius-md: 16px;
-            --radius-lg: 24px;
-            --radius-xl: 32px;
-            --shadow-lg: 0 25px 80px rgba(0, 0, 0, 0.5);
+            --shadow-lg: 0 25px 80px rgba(0, 0, 0, 0.6);
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
+        
         body {
             font-family: 'Manrope', -apple-system, sans-serif;
             background: #050c16;
@@ -48,15 +43,15 @@
         .bg-layer { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
         .bg-layer::before {
             content: ''; position: absolute; inset: 0;
-            background: radial-gradient(ellipse 60% 50% at 15% 25%, rgba(22, 49, 82, 0.45) 0%, transparent 70%),
-                        radial-gradient(ellipse 50% 60% at 85% 75%, rgba(243, 156, 18, 0.06) 0%, transparent 70%);
+            background: radial-gradient(ellipse 60% 50% at 15% 25%, rgba(22, 49, 82, 0.6) 0%, transparent 70%),
+                        radial-gradient(ellipse 50% 60% at 85% 75%, rgba(243, 156, 18, 0.08) 0%, transparent 70%);
             animation: bgShift 20s ease-in-out infinite alternate;
         }
         @keyframes bgShift { 0% { transform: scale(1) translate(0, 0); } 100% { transform: scale(1.1) translate(-2%, -1%); } }
         
-        .bg-orb { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.4; animation: orbFloat 15s ease-in-out infinite; }
-        .bg-orb--1 { width: 350px; height: 350px; background: rgba(243, 156, 18, 0.08); top: -10%; right: -5%; }
-        .bg-orb--2 { width: 280px; height: 280px; background: rgba(22, 49, 82, 0.5); bottom: -8%; left: -5%; animation-delay: -5s; }
+        .bg-orb { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.5; animation: orbFloat 15s ease-in-out infinite; }
+        .bg-orb--1 { width: 350px; height: 350px; background: rgba(243, 156, 18, 0.1); top: -10%; right: -5%; }
+        .bg-orb--2 { width: 280px; height: 280px; background: rgba(22, 49, 82, 0.6); bottom: -8%; left: -5%; animation-delay: -5s; }
         .bg-orb--3 { width: 200px; height: 200px; background: rgba(243, 156, 18, 0.05); top: 50%; left: 60%; animation-delay: -10s; }
         @keyframes orbFloat { 0%, 100% { transform: translate(0, 0) scale(1); } 33% { transform: translate(20px, -30px) scale(1.05); } 66% { transform: translate(-15px, 15px) scale(0.95); } }
 
@@ -67,9 +62,9 @@
         }
         #auth-container.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
         .auth-box {
-            background: linear-gradient(145deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.02) 100%);
-            padding: 48px 40px; border-radius: var(--radius-xl); text-align: center; width: 100%; max-width: 440px;
-            border: 1px solid var(--border); box-shadow: var(--shadow-lg), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 100%);
+            padding: 48px 40px; border-radius: 32px; text-align: center; width: 100%; max-width: 440px;
+            border: 1px solid var(--border); box-shadow: var(--shadow-lg), inset 0 1px 0 rgba(255, 255, 255, 0.1);
             animation: authSlideIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
         }
         @keyframes authSlideIn { from { opacity: 0; transform: translateY(30px) scale(0.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
@@ -81,7 +76,7 @@
         .input-group { position: relative; margin-bottom: 20px; text-align: left; }
         .input-group input {
             width: 100%; padding: 18px 18px 18px 50px; background: rgba(0, 0, 0, 0.35); border: 1.5px solid var(--border);
-            border-radius: var(--radius-md); color: var(--text-primary); font-size: 16px; outline: none; transition: 0.2s;
+            border-radius: 16px; color: var(--text-primary); font-size: 16px; outline: none; transition: 0.3s;
         }
         .input-group input:focus { border-color: var(--inv-orange); box-shadow: 0 0 0 3px rgba(243, 156, 18, 0.15); }
         .input-group input.error { border-color: var(--error); animation: inputShake 0.4s ease; }
@@ -92,10 +87,10 @@
 
         .btn {
             display: inline-flex; align-items: center; justify-content: center; gap: 10px; width: 100%; padding: 18px 24px;
-            border: none; border-radius: var(--radius-md); font-weight: 800; font-size: 16px; text-transform: uppercase; cursor: pointer; transition: 0.2s;
+            border: none; border-radius: 16px; font-weight: 800; font-size: 16px; text-transform: uppercase; cursor: pointer; transition: 0.3s;
         }
-        .btn--primary { background: var(--gold); color: #000; box-shadow: 0 8px 24px rgba(243, 156, 18, 0.25); }
-        .btn--primary:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(243, 156, 18, 0.35); }
+        .btn--primary { background: var(--gold); color: #000; box-shadow: 0 8px 24px rgba(243, 156, 18, 0.3); }
+        .btn--primary:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(243, 156, 18, 0.4); }
         .btn--primary:disabled { opacity: 0.35; cursor: not-allowed; box-shadow: none; transform: none; }
         .btn--secondary { background: #000; color: #fff; }
         
@@ -112,27 +107,32 @@
         .logo-text { font-size: clamp(28px, 5vw, 42px); font-weight: 900; letter-spacing: -1.5px; color: #ffffff; }
         .logo-text span { color: var(--inv-orange); }
 
-        .wheel-wrapper { position: relative; display: flex; align-items: center; justify-content: center; padding: clamp(12px, 2vw, 20px); background: rgba(255, 255, 255, 0.02); border-radius: 50%; border: 1px solid var(--border); box-shadow: 0 0 100px rgba(0, 0, 0, 0.5); }
+        .wheel-wrapper { position: relative; display: flex; align-items: center; justify-content: center; padding: clamp(12px, 2vw, 20px); background: rgba(255, 255, 255, 0.02); border-radius: 50%; border: 1px solid var(--border); box-shadow: 0 0 100px rgba(0, 0, 0, 0.6), inset 0 0 40px rgba(243, 156, 18, 0.05); }
         .wheel-container { position: relative; width: clamp(280px, 70vw, 500px); height: clamp(280px, 70vw, 500px); border-radius: 50%; border: clamp(8px, 2vw, 14px) solid #0a1421; overflow: hidden; box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.8); }
-        #wheel { width: 100%; height: 100%; display: block; transition: transform 7s cubic-bezier(0.12, 0, 0.12, 1); will-change: transform; }
+        #wheel { width: 100%; height: 100%; display: block; transition: transform 7s cubic-bezier(0.1, 0, 0.1, 1); will-change: transform; }
         
-        .pointer { position: absolute; top: -6px; left: 50%; transform: translateX(-50%); width: clamp(32px, 6vw, 46px); height: clamp(38px, 7vw, 55px); background: #fff; clip-path: polygon(50% 100%, 0 0, 100% 0); z-index: 100; filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.5)); }
-        .center-hub { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: clamp(56px, 12vw, 85px); height: clamp(56px, 12vw, 85px); background: radial-gradient(circle at 40% 35%, #1a3050 0%, #050c16 100%); border: clamp(3px, 0.6vw, 4px) solid var(--inv-orange); border-radius: 50%; z-index: 50; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 30px rgba(243, 156, 18, 0.35); }
+        .pointer { position: absolute; top: -6px; left: 50%; transform: translateX(-50%); width: clamp(32px, 6vw, 46px); height: clamp(38px, 7vw, 55px); background: #fff; clip-path: polygon(50% 100%, 0 0, 100% 0); z-index: 100; filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.6)); }
+        .center-hub { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: clamp(56px, 12vw, 85px); height: clamp(56px, 12vw, 85px); background: radial-gradient(circle at 40% 35%, #1a3050 0%, #050c16 100%); border: clamp(3px, 0.6vw, 4px) solid var(--inv-orange); border-radius: 50%; z-index: 50; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 30px rgba(243, 156, 18, 0.4); }
         
         #spin-btn { margin-top: clamp(24px, 4vw, 40px); padding: clamp(16px, 2.5vw, 20px) clamp(40px, 8vw, 80px); font-size: clamp(1rem, 2vw, 1.25rem); max-width: 90vw; }
-        #already-played { display: none; color: var(--inv-orange); font-weight: 700; margin-top: 24px; padding: 12px 24px; background: rgba(243, 156, 18, 0.08); border: 1px solid rgba(243, 156, 18, 0.2); border-radius: var(--radius-md); }
+        #already-played { display: none; color: var(--inv-orange); font-weight: 700; margin-top: 24px; padding: 12px 24px; background: rgba(243, 156, 18, 0.08); border: 1px solid rgba(243, 156, 18, 0.2); border-radius: 16px; }
 
         /* Модалка */
         .modal-overlay { position: fixed; inset: 0; background: rgba(2, 6, 12, 0.96); backdrop-filter: blur(16px); display: none; align-items: center; justify-content: center; z-index: 3000; padding: 20px; opacity: 0; transition: opacity 0.35s ease; }
         .modal-overlay.active { display: flex; opacity: 1; }
-        .modal-content { background: linear-gradient(160deg, #ffffff 0%, #f5f5f5 100%); padding: clamp(36px, 6vw, 60px); border-radius: var(--radius-xl); text-align: center; color: #000; max-width: 440px; width: 100%; box-shadow: 0 40px 80px rgba(0, 0, 0, 0.5); transform: scale(0.85) translateY(20px); opacity: 0; transition: 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        .modal-content { background: linear-gradient(160deg, #ffffff 0%, #f0f0f0 100%); padding: clamp(36px, 6vw, 60px); border-radius: 32px; text-align: center; color: #000; max-width: 440px; width: 100%; box-shadow: 0 40px 80px rgba(0, 0, 0, 0.6), 0 0 100px rgba(243, 156, 18, 0.1); transform: scale(0.85) translateY(20px); opacity: 0; transition: 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); }
         .modal-overlay.active .modal-content { transform: scale(1) translateY(0); opacity: 1; }
         .modal-content h2 { font-weight: 900; color: var(--inv-blue); font-size: clamp(22px, 4vw, 28px); }
         .modal-content .amount { font-size: clamp(3rem, 10vw, 5rem); font-weight: 900; background: var(--gold); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin: 25px 0; }
         .modal-content .modal-email { font-size: 14px; color: #666; font-weight: 600; margin-bottom: 8px; }
         .modal-content .modal-email span { color: var(--inv-orange); font-weight: 700; }
-        .modal-content .modal-desc { font-size: 15px; color: #555; margin-bottom: 32px; }
+        .modal-content .modal-desc { font-size: 15px; color: #555; margin-bottom: 32px; line-height: 1.5; }
         .modal-content .btn { width: 100%; }
+
+        /* Подвал */
+        .footer { margin-top: 30px; z-index: 10; text-align: center; font-size: 13px; color: var(--text-secondary); animation: fadeSlideUp 0.7s ease 0.4s both; }
+        .footer a { color: var(--inv-orange); text-decoration: none; font-weight: 700; transition: 0.2s; }
+        .footer a:hover { text-decoration: underline; }
     </style>
 </head>
 <body>
@@ -186,6 +186,11 @@
 
         <p id="already-played">Limit Reached: One spin per account.</p>
     </main>
+
+    <!-- ПОДВАЛ (Ссылка на оф. сайт) -->
+    <footer class="footer">
+        &copy; 2026 <a href="https://www.investing.com" target="_blank" rel="noopener noreferrer">Investing.com</a> — Premium Partner Portal
+    </footer>
 
     <!-- МОДАЛКА -->
     <div class="modal-overlay" id="win-modal">
@@ -316,6 +321,7 @@
             ctx.clearRect(0, 0, canvasSize, canvasSize);
 
             for (let i = 0; i < count; i++) {
+                // Начинаем с угла -90 градусов (верх), чтобы текст был ровно
                 const startAngle = i * arc - Math.PI / 2;
                 const endAngle = (i + 1) * arc - Math.PI / 2;
                 const prize = PRIZES[i];
@@ -392,7 +398,7 @@
         }
 
         // ==========================================
-        // ЛОГИКА ВРАЩЕНИЯ
+        // ЛОГИКА ВРАЩЕНИЯ (Исправленная математика)
         // ==========================================
         function spinWheel() {
             if (isSpinning) return;
@@ -403,9 +409,24 @@
 
             const targetIndex = weightedRandom(PRIZES);
             const targetPrize = PRIZES[targetIndex];
+            
+            // --- ТОЧНАЯ МАТЕМАТИКА ---
+            // 1. Угол одного сектора в градусах
             const arcDeg = 360 / PRIZES.length;
-            const landingPoint = 360 - (targetIndex * arcDeg) - (arcDeg / 2) - 90;
-            currentRotation += 360 * 8 + landingPoint;
+            
+            // 2. Вычисляем, на сколько градусов нужно повернуть колесо, 
+            // чтобы центр нужного сектора оказался ровно под указателем (сверху).
+            // Сектор 0 находится справа, указатель сверху (это -90 градусов).
+            // Мы хотим, чтобы центр сектора (targetIndex * arcDeg + arcDeg / 2) 
+            // оказался на позиции 0 (или 360).
+            
+            const targetAngle = (targetIndex * arcDeg) + (arcDeg / 2);
+            
+            // Добавляем 360 градусов, чтобы колесо крутилось только вперед (по часовой стрелке)
+            const landingPoint = 360 - targetAngle;
+            
+            // Добавляем 8 полных оборотов для красоты
+            currentRotation += (360 * 8) + landingPoint;
 
             canvas.style.transform = `rotate(${currentRotation}deg)`;
 
@@ -445,7 +466,6 @@
             if (e.key === 'Enter' && !authBtn.disabled) authBtn.click();
         });
 
-        // --- ГЛАВНЫЙ ФИКС: Перерисовка колеса после входа ---
         authBtn.addEventListener('click', () => {
             const email = emailInput.value.trim();
             if (!isValidEmail(email)) {
@@ -460,7 +480,6 @@
                 authContainer.style.display = 'none';
                 mainContent.style.display = 'flex';
                 
-                // 🟢 ЖДЕМ ОТРИСОВКИ DOM И ПЕРЕСЧИТЫВАЕМ CANVAS
                 requestAnimationFrame(() => {
                     resizeCanvas();
                     setTimeout(resizeCanvas, 100); 
@@ -500,6 +519,7 @@
                 alreadyPlayed.style.display = 'block';
                 requestAnimationFrame(resizeCanvas);
             } else {
+                // Рисуем колесо в фоне, чтобы не было задержки при переходе
                 canvas.width = 500;
                 canvas.height = 500;
                 wheelRadius = 250;
