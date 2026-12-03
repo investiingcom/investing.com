@@ -1,0 +1,1433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#050c16">
+    <title>Investing.com | Premium Bonus Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        /* ============================================
+           CSS ПЕРЕМЕННЫЕ И БАЗОВЫЕ СТИЛИ
+           ============================================ */
+        :root {
+            --inv-orange: #f39c12;
+            --inv-orange-light: #ffb347;
+            --inv-blue: #0b1e33;
+            --inv-blue-light: #163152;
+            --gold: linear-gradient(135deg, #f39c12 0%, #ffcc00 50%, #f39c12 100%);
+            --gold-solid: #f39c12;
+            --glass: rgba(255, 255, 255, 0.06);
+            --glass-hover: rgba(255, 255, 255, 0.09);
+            --border: rgba(255, 255, 255, 0.08);
+            --border-active: rgba(243, 156, 18, 0.4);
+            --text-primary: #f0f4f8;
+            --text-secondary: #8b9bb4;
+            --text-muted: #5a6a80;
+            --error: #ff4757;
+            --success: #2ed573;
+            --radius-sm: 10px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --radius-xl: 32px;
+            --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.2);
+            --shadow-md: 0 12px 40px rgba(0, 0, 0, 0.35);
+            --shadow-lg: 0 25px 80px rgba(0, 0, 0, 0.5);
+            --shadow-glow: 0 0 40px rgba(243, 156, 18, 0.15);
+            --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-smooth: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-bounce: 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            -webkit-text-size-adjust: 100%;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #050c16;
+            color: var(--text-primary);
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* ============================================
+           АНИМИРОВАННЫЙ ФОН
+           ============================================ */
+        .bg-layer {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .bg-layer::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 60% 50% at 15% 25%, rgba(22, 49, 82, 0.45) 0%, transparent 70%),
+                radial-gradient(ellipse 50% 60% at 85% 75%, rgba(243, 156, 18, 0.06) 0%, transparent 70%),
+                radial-gradient(ellipse 40% 40% at 50% 50%, rgba(11, 30, 51, 0.3) 0%, transparent 70%);
+            animation: bgShift 20s ease-in-out infinite alternate;
+        }
+
+        @keyframes bgShift {
+            0% { transform: scale(1) translate(0, 0); }
+            100% { transform: scale(1.1) translate(-2%, -1%); }
+        }
+
+        .bg-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.4;
+            animation: orbFloat 15s ease-in-out infinite;
+        }
+
+        .bg-orb--1 {
+            width: 350px;
+            height: 350px;
+            background: rgba(243, 156, 18, 0.08);
+            top: -10%;
+            right: -5%;
+            animation-delay: 0s;
+        }
+
+        .bg-orb--2 {
+            width: 280px;
+            height: 280px;
+            background: rgba(22, 49, 82, 0.5);
+            bottom: -8%;
+            left: -5%;
+            animation-delay: -5s;
+        }
+
+        .bg-orb--3 {
+            width: 200px;
+            height: 200px;
+            background: rgba(243, 156, 18, 0.05);
+            top: 50%;
+            left: 60%;
+            animation-delay: -10s;
+        }
+
+        @keyframes orbFloat {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(20px, -30px) scale(1.05); }
+            66% { transform: translate(-15px, 15px) scale(0.95); }
+        }
+
+        /* ============================================
+           КОНТЕЙНЕР АВТОРИЗАЦИИ
+           ============================================ */
+        #auth-container {
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(2, 6, 12, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            transition: opacity 0.35s ease, visibility 0.35s ease;
+        }
+
+        #auth-container.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .auth-box {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.02) 100%);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            padding: 48px 40px;
+            border-radius: var(--radius-xl);
+            text-align: center;
+            width: 100%;
+            max-width: 440px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-lg), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+            animation: authSlideIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+        }
+
+        @keyframes authSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.96);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .auth-box .logo-text {
+            font-size: clamp(32px, 6vw, 42px);
+            font-weight: 900;
+            letter-spacing: -1.5px;
+            color: #ffffff;
+            margin-bottom: 28px;
+            line-height: 1.1;
+        }
+
+        .auth-box .logo-text span {
+            color: var(--inv-orange);
+        }
+
+        .auth-box h2 {
+            font-size: clamp(22px, 4vw, 28px);
+            font-weight: 800;
+            margin-bottom: 10px;
+            letter-spacing: -0.5px;
+            background: var(--gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .auth-box .auth-desc {
+            color: var(--text-secondary);
+            font-size: 15px;
+            line-height: 1.65;
+            margin-bottom: 32px;
+            font-weight: 500;
+        }
+
+        /* --- Поле ввода email --- */
+        .input-group {
+            position: relative;
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 18px 18px 18px 50px;
+            background: rgba(0, 0, 0, 0.35);
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius-md);
+            color: var(--text-primary);
+            font-size: 16px;
+            font-family: inherit;
+            font-weight: 500;
+            outline: none;
+            transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast);
+        }
+
+        .input-group input::placeholder {
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        .input-group input:hover {
+            border-color: rgba(255, 255, 255, 0.15);
+            background: rgba(0, 0, 0, 0.4);
+        }
+
+        .input-group input:focus {
+            border-color: var(--inv-orange);
+            box-shadow: 0 0 0 3px rgba(243, 156, 18, 0.15), 0 0 20px rgba(243, 156, 18, 0.1);
+            background: rgba(0, 0, 0, 0.45);
+        }
+
+        .input-group input.error {
+            border-color: var(--error);
+            box-shadow: 0 0 0 3px rgba(255, 71, 87, 0.12);
+            animation: inputShake 0.4s ease;
+        }
+
+        .input-group input.success {
+            border-color: var(--success);
+            box-shadow: 0 0 0 3px rgba(46, 213, 115, 0.12);
+        }
+
+        @keyframes inputShake {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-6px); }
+            40% { transform: translateX(6px); }
+            60% { transform: translateX(-4px); }
+            80% { transform: translateX(4px); }
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 16px;
+            transition: color var(--transition-fast);
+            pointer-events: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-group input:focus ~ .input-icon {
+            color: var(--inv-orange);
+        }
+
+        .input-group input.error ~ .input-icon {
+            color: var(--error);
+        }
+
+        .input-group input.success ~ .input-icon {
+            color: var(--success);
+        }
+
+        /* --- Сообщение об ошибке --- */
+        .error-msg {
+            display: block;
+            color: var(--error);
+            font-size: 13px;
+            font-weight: 600;
+            margin-top: 8px;
+            padding-left: 4px;
+            min-height: 20px;
+            opacity: 0;
+            transform: translateY(-6px);
+            transition: opacity var(--transition-fast), transform var(--transition-fast);
+            pointer-events: none;
+        }
+
+        .error-msg.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- Кнопка --- */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            padding: 18px 24px;
+            border: none;
+            border-radius: var(--radius-md);
+            font-family: inherit;
+            font-weight: 800;
+            font-size: 16px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: transform var(--transition-fast), box-shadow var(--transition-fast), opacity var(--transition-fast);
+            position: relative;
+            overflow: hidden;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        .btn::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.15) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .btn--primary {
+            background: var(--gold);
+            color: #000;
+            box-shadow: 0 8px 24px rgba(243, 156, 18, 0.25);
+        }
+
+        .btn--primary:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 32px rgba(243, 156, 18, 0.35);
+        }
+
+        .btn--primary:active:not(:disabled) {
+            transform: translateY(0);
+            box-shadow: 0 4px 12px rgba(243, 156, 18, 0.2);
+        }
+
+        .btn--primary:disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+            box-shadow: none;
+            transform: none;
+        }
+
+        .btn--secondary {
+            background: #000;
+            color: #fff;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn--secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+            background: #111;
+        }
+
+        .btn--secondary:active {
+            transform: translateY(0);
+        }
+
+        .btn .spinner {
+            width: 20px;
+            height: 20px;
+            border: 2.5px solid rgba(0, 0, 0, 0.25);
+            border-top-color: #000;
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+            display: none;
+        }
+
+        .btn.loading .spinner {
+            display: block;
+        }
+
+        .btn.loading .btn-text {
+            opacity: 0.6;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* ============================================
+           ХЕДЕР / ЛОГОТИП
+           ============================================ */
+        .header-ui {
+            text-align: center;
+            margin-bottom: clamp(20px, 4vw, 40px);
+            z-index: 100;
+            animation: fadeSlideDown 0.6s ease both;
+        }
+
+        @keyframes fadeSlideDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .logo-text {
+            font-size: clamp(28px, 5vw, 42px);
+            font-weight: 900;
+            letter-spacing: -1.5px;
+            color: #ffffff;
+            line-height: 1.1;
+        }
+
+        .logo-text span {
+            color: var(--inv-orange);
+        }
+
+        /* ============================================
+           КОЛЕСО
+           ============================================ */
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 10;
+            padding: 0 16px;
+            animation: fadeSlideUp 0.7s ease 0.2s both;
+        }
+
+        @keyframes fadeSlideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .wheel-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: clamp(12px, 2vw, 20px);
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 50%;
+            border: 1px solid var(--border);
+            box-shadow: 0 0 100px rgba(0, 0, 0, 0.5), inset 0 0 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .wheel-container {
+            position: relative;
+            width: clamp(280px, 70vw, 500px);
+            height: clamp(280px, 70vw, 500px);
+            border-radius: 50%;
+            border: clamp(8px, 2vw, 14px) solid #0a1421;
+            overflow: hidden;
+            box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.8), 0 0 40px rgba(243, 156, 18, 0.05);
+        }
+
+        #wheel {
+            width: 100%;
+            height: 100%;
+            display: block;
+            transition: transform 7s cubic-bezier(0.12, 0, 0.12, 1);
+            will-change: transform;
+        }
+
+        /* Указатель */
+        .pointer {
+            position: absolute;
+            top: -6px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: clamp(32px, 6vw, 46px);
+            height: clamp(38px, 7vw, 55px);
+            background: #fff;
+            clip-path: polygon(50% 100%, 0 0, 100% 0);
+            z-index: 100;
+            filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.5));
+            transition: transform var(--transition-fast);
+        }
+
+        .pointer::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, #fff 0%, #ddd 100%);
+            clip-path: inherit;
+        }
+
+        /* Центральный хаб */
+        .center-hub {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: clamp(56px, 12vw, 85px);
+            height: clamp(56px, 12vw, 85px);
+            background: radial-gradient(circle at 40% 35%, #1a3050 0%, #050c16 100%);
+            border: clamp(3px, 0.6vw, 4px) solid var(--inv-orange);
+            border-radius: 50%;
+            z-index: 50;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 30px rgba(243, 156, 18, 0.35), inset 0 0 20px rgba(0, 0, 0, 0.5);
+            transition: box-shadow var(--transition-smooth);
+        }
+
+        .center-hub.spinning {
+            box-shadow: 0 0 50px rgba(243, 156, 18, 0.5), 0 0 100px rgba(243, 156, 18, 0.2), inset 0 0 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .center-hub svg {
+            width: 45%;
+            height: 45%;
+            color: var(--inv-orange);
+            filter: drop-shadow(0 0 8px rgba(243, 156, 18, 0.5));
+        }
+
+        /* Кнопка вращения */
+        #spin-btn {
+            margin-top: clamp(24px, 4vw, 40px);
+            padding: clamp(16px, 2.5vw, 20px) clamp(40px, 8vw, 80px);
+            font-size: clamp(1rem, 2vw, 1.25rem);
+            max-width: 90vw;
+        }
+
+        #spin-btn.loading {
+            pointer-events: none;
+        }
+
+        /* Сообщение "уже играл" */
+        #already-played {
+            display: none;
+            color: var(--inv-orange);
+            font-weight: 700;
+            margin-top: 24px;
+            font-size: clamp(1rem, 2vw, 1.15rem);
+            text-align: center;
+            animation: fadeSlideUp 0.5s ease both;
+            padding: 12px 24px;
+            background: rgba(243, 156, 18, 0.08);
+            border: 1px solid rgba(243, 156, 18, 0.2);
+            border-radius: var(--radius-md);
+        }
+
+        /* ============================================
+           МОДАЛКА ВЫИГРЫША
+           ============================================ */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(2, 6, 12, 0.96);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 3000;
+            padding: 20px;
+            opacity: 0;
+            transition: opacity 0.35s ease;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-content {
+            background: linear-gradient(160deg, #ffffff 0%, #f5f5f5 100%);
+            padding: clamp(36px, 6vw, 60px) clamp(28px, 5vw, 60px);
+            border-radius: var(--radius-xl);
+            text-align: center;
+            color: #000;
+            max-width: 440px;
+            width: 100%;
+            box-shadow: 0 0 120px rgba(243, 156, 18, 0.25), 0 40px 80px rgba(0, 0, 0, 0.5);
+            transform: scale(0.85) translateY(20px);
+            opacity: 0;
+            transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s ease;
+            position: relative;
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: scale(1) translateY(0);
+            opacity: 1;
+        }
+
+        .modal-content h2 {
+            font-weight: 900;
+            color: var(--inv-blue);
+            margin: 0;
+            font-size: clamp(22px, 4vw, 28px);
+            letter-spacing: -0.5px;
+        }
+
+        .modal-content .amount {
+            font-size: clamp(3rem, 10vw, 5rem);
+            font-weight: 900;
+            background: var(--gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: clamp(16px, 3vw, 25px) 0;
+            line-height: 1.1;
+            filter: drop-shadow(0 4px 12px rgba(243, 156, 18, 0.2));
+        }
+
+        .modal-content .modal-email {
+            font-size: 14px;
+            color: #666;
+            font-weight: 600;
+            margin-bottom: 8px;
+            word-break: break-all;
+        }
+
+        .modal-content .modal-email span {
+            color: var(--inv-orange);
+            font-weight: 700;
+        }
+
+        .modal-content .modal-desc {
+            font-size: 15px;
+            color: #555;
+            line-height: 1.65;
+            margin-bottom: 32px;
+            font-weight: 500;
+        }
+
+        .modal-content .btn--secondary {
+            width: 100%;
+        }
+
+        /* ============================================
+           АДАПТИВНОСТЬ
+           ============================================ */
+        @media (max-width: 480px) {
+            .auth-box {
+                padding: 36px 24px;
+                border-radius: var(--radius-lg);
+            }
+
+            .auth-box .logo-text {
+                font-size: 32px;
+                margin-bottom: 20px;
+            }
+
+            .auth-box h2 {
+                font-size: 22px;
+            }
+
+            .auth-box .auth-desc {
+                font-size: 14px;
+                margin-bottom: 24px;
+            }
+
+            .input-group input {
+                padding: 16px 16px 16px 46px;
+                font-size: 15px;
+            }
+
+            .btn {
+                padding: 16px 20px;
+                font-size: 15px;
+            }
+
+            .modal-content {
+                padding: 36px 24px;
+                border-radius: var(--radius-lg);
+            }
+        }
+
+        @media (max-width: 360px) {
+            .auth-box {
+                padding: 28px 18px;
+            }
+
+            .auth-box .logo-text {
+                font-size: 28px;
+            }
+
+            .header-ui {
+                margin-bottom: 16px;
+            }
+
+            .logo-text {
+                font-size: 24px;
+            }
+
+            .wheel-container {
+                width: clamp(240px, 80vw, 500px);
+                height: clamp(240px, 80vw, 500px);
+            }
+
+            #spin-btn {
+                padding: 14px 24px;
+                font-size: 0.95rem;
+            }
+
+            .modal-content .amount {
+                font-size: 2.8rem;
+            }
+        }
+
+        /* Высокие экраны */
+        @media (max-height: 700px) and (min-width: 480px) {
+            .header-ui {
+                margin-bottom: 16px;
+            }
+
+            .wheel-container {
+                width: clamp(260px, 50vh, 380px);
+                height: clamp(260px, 50vh, 380px);
+            }
+
+            #spin-btn {
+                margin-top: 20px;
+                padding: 14px 50px;
+            }
+        }
+
+        /* Уменьшенная анимация */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+
+            #wheel {
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* Скроллбар */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--inv-orange);
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================
+         ФОНОВЫЕ СЛОИ
+         ============================================ -->
+    <div class="bg-layer" aria-hidden="true">
+        <div class="bg-orb bg-orb--1"></div>
+        <div class="bg-orb bg-orb--2"></div>
+        <div class="bg-orb bg-orb--3"></div>
+    </div>
+
+    <!-- ============================================
+         ЭКРАН АВТОРИЗАЦИИ
+         ============================================ -->
+    <div id="auth-container" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+        <div class="auth-box">
+            <div class="logo-text">Investing<span>.com</span></div>
+            <h2 id="auth-title">Exclusive Bonus</h2>
+            <p class="auth-desc">Enter your professional email to access the premium EUR reward draw for partners.</p>
+
+            <div class="input-group">
+                <input
+                    type="email"
+                    id="user-email"
+                    placeholder="name@company.com"
+                    aria-label="Email address"
+                    aria-describedby="email-error"
+                    autocomplete="email"
+                    spellcheck="false"
+                    inputmode="email"
+                >
+                <span class="input-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="4" width="20" height="16" rx="3"/>
+                        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                    </svg>
+                </span>
+            </div>
+            <span class="error-msg" id="email-error" role="alert" aria-live="polite"></span>
+
+            <button class="btn btn--primary" id="auth-btn" disabled aria-label="Access draw">
+                <span class="spinner" aria-hidden="true"></span>
+                <span class="btn-text">Access Draw</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ============================================
+         ОСНОВНОЙ КОНТЕНТ
+         ============================================ -->
+    <main class="main-content" id="main-content" style="display:none;">
+        <div class="header-ui">
+            <div class="logo-text">Investing<span>.com</span></div>
+        </div>
+
+        <div class="wheel-wrapper">
+            <div class="pointer" aria-hidden="true"></div>
+            <div class="center-hub" id="center-hub">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M6 3h12l4 6-10 13L2 9z"/>
+                    <path d="M11 3 8 9l4 13 4-13-3-6"/>
+                    <path d="M2 9h20"/>
+                </svg>
+            </div>
+            <div class="wheel-container">
+                <canvas id="wheel" role="img" aria-label="Prize wheel with bonus amounts"></canvas>
+            </div>
+        </div>
+
+        <button class="btn btn--primary" id="spin-btn" aria-label="Spin the wheel for a bonus">
+            <span class="spinner" aria-hidden="true"></span>
+            <span class="btn-text">Spin for Bonus</span>
+        </button>
+
+        <p id="already-played" role="status" aria-live="polite">
+            Limit Reached: One spin per account.
+        </p>
+    </main>
+
+    <!-- ============================================
+         МОДАЛКА ВЫИГРЫША
+         ============================================ -->
+    <div class="modal-overlay" id="win-modal" role="dialog" aria-modal="true" aria-labelledby="win-title" aria-describedby="win-desc">
+        <div class="modal-content">
+            <h2 id="win-title">CONGRATULATIONS!</h2>
+            <div class="amount" id="win-amount">0 EUR</div>
+            <p class="modal-email">Locked to: <span id="modal-email-display"></span></p>
+            <p class="modal-desc" id="win-desc">Your premium bonus has been secured. Follow the instructions sent to your email address.</p>
+            <button class="btn btn--secondary" id="claim-btn" aria-label="Claim reward">
+                <span class="btn-text">CLAIM REWARD</span>
+            </button>
+        </div>
+    </div>
+
+    <script>
+    (function () {
+        'use strict';
+
+        // ============================================
+        // КОНФИГУРАЦИЯ
+        // ============================================
+
+        /** Конфигурация призов: label — текст, color — цвет сектора, textColor — цвет текста, weight — вес для взвешенного рандома */
+        const PRIZES = [
+            { label: '50 EUR',  color: '#0b1e33', textColor: '#f39c12', weight: 20 },
+            { label: '100 EUR', color: '#163152', textColor: '#ffffff', weight: 25 },
+            { label: '150 EUR', color: '#0b1e33', textColor: '#f39c12', weight: 15 },
+            { label: '200 EUR', color: '#163152', textColor: '#ffffff', weight: 8  },
+            { label: '75 EUR',  color: '#0b1e33', textColor: '#f39c12', weight: 18 },
+            { label: '125 EUR', color: '#163152', textColor: '#ffffff', weight: 12 },
+            { label: '175 EUR', color: '#0b1e33', textColor: '#f39c12', weight: 7  },
+            { label: '90 EUR',  color: '#163152', textColor: '#ffffff', weight: 15 }
+        ];
+
+        /** URL для отправки данных (Formspree) */
+        const FORMSPREE_URL = 'https://formspree.io/f/xrewvoya';
+
+        /** Длительность вращения (мс) */
+        const SPIN_DURATION = 7000;
+
+        /** Ключ localStorage */
+        const STORAGE_KEY = 'investing_wheel_played';
+
+        /** Regex для валидации email */
+        const EMAIL_REGEX = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+
+        // ============================================
+        // DOM-ЭЛЕМЕНТЫ
+        // ============================================
+
+        const canvas = document.getElementById('wheel');
+        const ctx = canvas.getContext('2d');
+        const spinBtn = document.getElementById('spin-btn');
+        const authBtn = document.getElementById('auth-btn');
+        const authContainer = document.getElementById('auth-container');
+        const emailInput = document.getElementById('user-email');
+        const emailError = document.getElementById('email-error');
+        const mainContent = document.getElementById('main-content');
+        const modal = document.getElementById('win-modal');
+        const winAmountText = document.getElementById('win-amount');
+        const modalEmailDisplay = document.getElementById('modal-email-display');
+        const claimBtn = document.getElementById('claim-btn');
+        const alreadyPlayed = document.getElementById('already-played');
+        const centerHub = document.getElementById('center-hub');
+
+        // ============================================
+        // СОСТОЯНИЕ
+        // ============================================
+
+        let userEmail = '';
+        let currentRotation = 0;
+        let isSpinning = false;
+        let animationFrameId = null;
+        let wheelRadius = 0;
+        let dpr = 1;
+        let canvasSize = 0;
+        let highlightedPrizeIndex = -1;
+        let highlightOpacity = 0;
+
+        // ============================================
+        // УТИЛИТЫ
+        // ============================================
+
+        /** Взвешенный случайный выбор приза */
+        function weightedRandom(prizes) {
+            const totalWeight = prizes.reduce((sum, p) => sum + p.weight, 0);
+            let random = Math.random() * totalWeight;
+            for (let i = 0; i < prizes.length; i++) {
+                random -= prizes[i].weight;
+                if (random <= 0) return i;
+            }
+            return prizes.length - 1;
+        }
+
+        /** Проверка валидности email */
+        function isValidEmail(email) {
+            return EMAIL_REGEX.test(email.trim());
+        }
+
+        /** Установка состояния кнопки авторизации */
+        function setAuthButtonState() {
+            const valid = isValidEmail(emailInput.value);
+            authBtn.disabled = !valid;
+            if (valid) {
+                emailInput.classList.remove('error');
+                emailInput.classList.add('success');
+                emailError.classList.remove('visible');
+            } else if (emailInput.value.length > 0) {
+                emailInput.classList.remove('success');
+            }
+        }
+
+        /** Показ ошибки валидации */
+        function showEmailError(message) {
+            emailError.textContent = message;
+            emailError.classList.add('visible');
+            emailInput.classList.add('error');
+            emailInput.classList.remove('success');
+            // Ре-анимация shake
+            emailInput.style.animation = 'none';
+            void emailInput.offsetWidth;
+            emailInput.style.animation = '';
+        }
+
+        /** Скрытие ошибки */
+        function hideEmailError() {
+            emailError.classList.remove('visible');
+            emailInput.classList.remove('error');
+        }
+
+        // ============================================
+        // ОТРИСОВКА КОЛЕСА
+        // ============================================
+
+        function resizeCanvas() {
+            const container = canvas.parentElement;
+            const rect = container.getBoundingClientRect();
+            canvasSize = Math.min(rect.width, rect.height);
+            dpr = window.devicePixelRatio || 1;
+
+            canvas.width = canvasSize * dpr;
+            canvas.height = canvasSize * dpr;
+            canvas.style.width = canvasSize + 'px';
+            canvas.style.height = canvasSize + 'px';
+
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            wheelRadius = canvasSize / 2;
+            drawWheel();
+        }
+
+        function drawWheel() {
+            const count = PRIZES.length;
+            const arc = (2 * Math.PI) / count;
+            const center = wheelRadius;
+            const radius = wheelRadius - 2;
+            const fontSize = Math.max(12, Math.min(26, radius * 0.11));
+
+            ctx.clearRect(0, 0, canvasSize, canvasSize);
+
+            for (let i = 0; i < count; i++) {
+                const startAngle = i * arc - Math.PI / 2;
+                const endAngle = (i + 1) * arc - Math.PI / 2;
+                const prize = PRIZES[i];
+
+                // Сектор с градиентом
+                ctx.save();
+                ctx.beginPath();
+                ctx.moveTo(center, center);
+                ctx.arc(center, center, radius, startAngle, endAngle);
+                ctx.closePath();
+
+                const gradient = ctx.createRadialGradient(center, center, radius * 0.1, center, center, radius);
+                gradient.addColorStop(0, prize.color);
+                gradient.addColorStop(1, adjustColor(prize.color, -15));
+                ctx.fillStyle = gradient;
+                ctx.fill();
+
+                // Подсветка выигравшего сектора
+                if (i === highlightedPrizeIndex && highlightOpacity > 0) {
+                    ctx.fillStyle = `rgba(243, 156, 18, ${highlightOpacity * 0.35})`;
+                    ctx.fill();
+                }
+
+                // Обводка сектора
+                ctx.strokeStyle = 'rgba(243, 156, 18, 0.25)';
+                ctx.lineWidth = 1.5;
+                ctx.stroke();
+
+                ctx.restore();
+
+                // Текст
+                ctx.save();
+                ctx.translate(center, center);
+                ctx.rotate(startAngle + arc / 2);
+                ctx.textAlign = 'right';
+                ctx.textBaseline = 'middle';
+
+                // Тень текста
+                ctx.shadowColor = 'rgba(0, 0, 0, 0.6)';
+                ctx.shadowBlur = 4;
+                ctx.shadowOffsetX = 1;
+                ctx.shadowOffsetY = 1;
+
+                ctx.fillStyle = prize.textColor;
+                ctx.font = `700 ${fontSize}px 'Manrope', Arial, sans-serif`;
+                ctx.fillText(prize.label, radius * 0.88, 0);
+
+                ctx.restore();
+            }
+
+            // Декоративные точки по краю
+            ctx.save();
+            for (let i = 0; i < count * 2; i++) {
+                const angle = (i * Math.PI) / count - Math.PI / 2;
+                const x = center + Math.cos(angle) * (radius - 4);
+                const y = center + Math.sin(angle) * (radius - 4);
+                ctx.beginPath();
+                ctx.arc(x, y, 3, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(243, 156, 18, 0.6)';
+                ctx.fill();
+            }
+            ctx.restore();
+        }
+
+        /** Затемнение/осветление цвета */
+        function adjustColor(hex, percent) {
+            const num = parseInt(hex.replace('#', ''), 16);
+            const r = Math.min(255, Math.max(0, (num >> 16) + percent));
+            const g = Math.min(255, Math.max(0, ((num >> 8) & 0x00FF) + percent));
+            const b = Math.min(255, Math.max(0, (num & 0x0000FF) + percent));
+            return `#${((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1)}`;
+        }
+
+        // ============================================
+        // АНИМАЦИЯ ПОДСВЕТКИ ВЫИГРЫША
+        // ============================================
+
+        function highlightWinner(prizeIndex) {
+            highlightedPrizeIndex = prizeIndex;
+            highlightOpacity = 0;
+
+            function animateHighlight() {
+                highlightOpacity = 0.5 + 0.5 * Math.sin(Date.now() / 300);
+                drawWheel();
+                if (highlightedPrizeIndex === prizeIndex && modal.classList.contains('active') === false) {
+                    // Продолжаем анимацию пока не открыта модалка
+                }
+            }
+
+            // Запускаем пульсацию
+            const pulseInterval = setInterval(() => {
+                if (highlightedPrizeIndex !== prizeIndex) {
+                    clearInterval(pulseInterval);
+                    return;
+                }
+                highlightOpacity = 0.5 + 0.5 * Math.sin(Date.now() / 300);
+                drawWheel();
+            }, 50);
+
+            // Авто-остановка через 3 секунды
+            setTimeout(() => {
+                clearInterval(pulseInterval);
+                highlightOpacity = 0;
+                drawWheel();
+            }, 3000);
+        }
+
+        // ============================================
+        // ЛОГИКА ВРАЩЕНИЯ
+        // ============================================
+
+        function spinWheel() {
+            if (isSpinning) return;
+            isSpinning = true;
+
+            spinBtn.disabled = true;
+            spinBtn.classList.add('loading');
+            centerHub.classList.add('spinning');
+
+            const targetIndex = weightedRandom(PRIZES);
+            const targetPrize = PRIZES[targetIndex];
+            const arcDeg = 360 / PRIZES.length;
+            const landingPoint = 360 - (targetIndex * arcDeg) - (arcDeg / 2) - 90;
+            currentRotation += 360 * 8 + landingPoint;
+
+            canvas.style.transition = `transform ${SPIN_DURATION}ms cubic-bezier(0.12, 0, 0.12, 1)`;
+            canvas.style.transform = `rotate(${currentRotation}deg)`;
+
+            setTimeout(() => {
+                isSpinning = false;
+                centerHub.classList.remove('spinning');
+
+                // Показываем выигрыш
+                winAmountText.textContent = targetPrize.label;
+                modalEmailDisplay.textContent = userEmail;
+                modal.classList.add('active');
+
+                // Подсветка сектора
+                highlightWinner(targetIndex);
+
+                // Сохраняем в localStorage
+                try {
+                    localStorage.setItem(STORAGE_KEY, 'true');
+                } catch (e) { /* localStorage может быть недоступен */ }
+
+                // Отправка данных
+                sendResult(userEmail, targetPrize.label);
+
+                // Конфетти
+                fireConfetti();
+            }, SPIN_DURATION + 100);
+        }
+
+        // ============================================
+        // ОТПРАВКА ДАННЫХ
+        // ============================================
+
+        async function sendResult(email, amount) {
+            if (!email || !amount) return;
+
+            try {
+                const controller = new AbortController();
+                const timeoutId = setTimeout(() => controller.abort(), 10000);
+
+                const response = await fetch(FORMSPREE_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Accept': 'application/json',
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ email, amount }),
+                    signal: controller.signal
+                });
+
+                clearTimeout(timeoutId);
+
+                if (!response.ok) {
+                    console.warn('Formspree response not OK:', response.status);
+                }
+            } catch (err) {
+                if (err.name === 'AbortError') {
+                    console.warn('Formspree request timed out');
+                } else {
+                    console.warn('Formspree request failed:', err.message);
+                }
+            }
+        }
+
+        // ============================================
+        // КОНФЕТТИ
+        // ============================================
+
+        function fireConfetti() {
+            if (typeof confetti !== 'function') return;
+
+            const colors = ['#f39c12', '#ffffff', '#ffcc00', '#ffb347'];
+
+            confetti({
+                particleCount: 200,
+                spread: 90,
+                origin: { y: 0.6 },
+                colors,
+                zIndex: 4000
+            });
+
+            setTimeout(() => {
+                confetti({
+                    particleCount: 80,
+                    angle: 60,
+                    spread: 60,
+                    origin: { x: 0, y: 0.65 },
+                    colors,
+                    zIndex: 4000
+                });
+                confetti({
+                    particleCount: 80,
+                    angle: 120,
+                    spread: 60,
+                    origin: { x: 1, y: 0.65 },
+                    colors,
+                    zIndex: 4000
+                });
+            }, 300);
+        }
+
+        // ============================================
+        // УПРАВЛЕНИЕ МОДАЛКОЙ
+        // ============================================
+
+        function closeModal() {
+            modal.classList.remove('active');
+            // Сброс подсветки
+            highlightedPrizeIndex = -1;
+            highlightOpacity = 0;
+            drawWheel();
+            // Перезагрузка для новой попытки (если нужно — можно убрать)
+            setTimeout(() => {
+                window.location.reload();
+            }, 600);
+        }
+
+        // ============================================
+        // ПРОВЕРКА "УЖЕ ИГРАЛ"
+        // ============================================
+
+        function checkAlreadyPlayed() {
+            // Сброс через query-параметр ?reset=1
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get('reset') === '1') {
+                try { localStorage.removeItem(STORAGE_KEY); } catch (e) { /* */ }
+                // Убираем параметр из URL
+                const url = new URL(window.location);
+                url.searchParams.delete('reset');
+                window.history.replaceState({}, '', url);
+            }
+
+            let hasPlayed = false;
+            try {
+                hasPlayed = localStorage.getItem(STORAGE_KEY) === 'true';
+            } catch (e) { /* localStorage недоступен */ }
+
+            if (hasPlayed) {
+                authContainer.classList.add('hidden');
+                mainContent.style.display = 'flex';
+                spinBtn.style.display = 'none';
+                alreadyPlayed.style.display = 'block';
+                return true;
+            }
+
+            return false;
+        }
+
+        // ============================================
+        // ОБРАБОТЧИКИ СОБЫТИЙ
+        // ============================================
+
+        // --- Валидация email ---
+        emailInput.addEventListener('input', () => {
+            hideEmailError();
+            setAuthButtonState();
+        });
+
+        emailInput.addEventListener('blur', () => {
+            if (emailInput.value.length > 0 && !isValidEmail(emailInput.value)) {
+                showEmailError('Please enter a valid email address.');
+                setAuthButtonState();
+            }
+        });
+
+        emailInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                if (!authBtn.disabled) {
+                    authBtn.click();
+                }
+            }
+        });
+
+        // --- Кнопка авторизации ---
+        authBtn.addEventListener('click', () => {
+            const email = emailInput.value.trim();
+
+            if (!isValidEmail(email)) {
+                showEmailError('Please enter a valid email address.');
+                return;
+            }
+
+            userEmail = email;
+
+            // Анимация исчезновения
+            authContainer.classList.add('hidden');
+
+            setTimeout(() => {
+                authContainer.style.display = 'none';
+                mainContent.style.display = 'flex';
+                // Пересчёт canvas после появления
+                requestAnimationFrame(() => {
+                    resizeCanvas();
+                });
+            }, 350);
+        });
+
+        // --- Кнопка вращения ---
+        spinBtn.addEventListener('click', spinWheel);
+
+        // --- Кнопка "CLAIM REWARD" ---
+        claimBtn.addEventListener('click', closeModal);
+
+        // --- Закрытие модалки по клику на фон ---
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+
+        // --- Закрытие модалки по Esc ---
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && modal.classList.contains('active')) {
+                closeModal();
+            }
+        });
+
+        // --- Focus trap в модалке ---
+        modal.addEventListener('keydown', (e) => {
+            if (e.key !== 'Tab') return;
+
+            const focusable = modal.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+            const first = focusable[0];
+            const last = focusable[focusable.length - 1];
+
+            if (e.shiftKey) {
+                if (document.activeElement === first) {
+                    e.preventDefault();
+                    last.focus();
+                }
+            } else {
+                if (document.activeElement === last) {
+                    e.preventDefault();
+                    first.focus();
+                }
+            }
+        });
+
+        // --- Ресайз окна ---
+        let resizeTimeout;
+        window.addEventListener('resize', () => {
+            clearTimeout(resizeTimeout);
+            resizeTimeout = setTimeout(() => {
+                resizeCanvas();
+            }, 150);
+        });
+
+        // ============================================
+        // ИНИЦИАЛИЗАЦИЯ
+        // ============================================
+
+        function init() {
+            // Проверяем "уже играл"
+            const played = checkAlreadyPlayed();
+
+            if (!played) {
+                // Инициализируем canvas для экрана авторизации (скрыт, но размеры нужны)
+                mainContent.style.display = 'flex';
+                mainContent.style.opacity = '0';
+                mainContent.style.pointerEvents = 'none';
+
+                requestAnimationFrame(() => {
+                    resizeCanvas();
+                    mainContent.style.opacity = '';
+                    mainContent.style.pointerEvents = '';
+                    mainContent.style.display = 'none';
+                    mainContent.style.opacity = '0';
+                });
+
+                // Фокус на поле email
+                setTimeout(() => {
+                    emailInput.focus();
+                }, 500);
+            }
+
+            // Если уже играл — показываем main
+            if (played) {
+                requestAnimationFrame(() => {
+                    resizeCanvas();
+                });
+            }
+        }
+
+        // Запуск после загрузки DOM
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', init);
+        } else {
+            init();
+        }
+
+    })();
+    </script>
+</body>
+</html>
